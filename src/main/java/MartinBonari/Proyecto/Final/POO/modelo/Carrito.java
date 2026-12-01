@@ -1,5 +1,6 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Carrito {
@@ -24,8 +25,8 @@ public class Carrito {
 	 * @param cliente
 	 * @param items
 	 */
-	public Carrito(Cliente cliente, List<ItemCarrito> items) {
+	public Carrito(Cliente cliente) {
 		this.cliente = cliente;
-		this.items = items;
+		this.items = new ArrayList<>();
 	}
 }

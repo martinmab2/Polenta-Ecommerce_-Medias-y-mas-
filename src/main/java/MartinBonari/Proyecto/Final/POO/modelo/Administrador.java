@@ -4,16 +4,16 @@ import MartinBonari.Proyecto.Final.POO.enumerado.NivelAdministrador;
 
 public class Administrador extends Usuario {
 
-	private Administrador superior;
+	private Administrador administradorSuperior;
 	private NivelAdministrador nivel; 
 	
 	
 	public Administrador getSuperior() {
-		return superior;
+		return administradorSuperior;
 	}
 
-	public void setSuperior(Administrador superior) {
-		this.superior = superior;
+	public void setSuperior(Administrador administradorSuperior) {
+		this.administradorSuperior = administradorSuperior;
 	}
 
 	public NivelAdministrador getNivel() {
@@ -25,10 +25,10 @@ public class Administrador extends Usuario {
 	}
 
 
-	public Administrador(String dni, String nombre, String email, String password, NivelAdministrador nivel, Administrador superior) {
+	public Administrador(String dni, String nombre, String email, String password, NivelAdministrador nivel, Administrador administradorSuperior) {
 		super(dni, nombre, email, password);
 		this.nivel = nivel;
-		this.superior = superior;
+		this.administradorSuperior = administradorSuperior;
 	}
 
 }

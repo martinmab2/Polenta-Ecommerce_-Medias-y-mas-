@@ -1,5 +1,5 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
-
+import java.util.ArrayList;
 import java.util.List;
 
 public class Cliente extends Usuario{
@@ -10,7 +10,6 @@ public class Cliente extends Usuario{
 	public Carrito getCarrito() {
 		return carrito;
 	}
-
 	public void setCarrito(Carrito carrito) {
 		this.carrito = carrito;
 	}
@@ -18,14 +17,12 @@ public class Cliente extends Usuario{
 	public List<Compra> getCompras() {
 		return compras;
 	}
-
 	public void setCompras(List<Compra> compras) {
 		this.compras = compras;
 	}
 
-	public Cliente(String dni, String nombre, String email, String password, List<Compra> compras) {
+	public Cliente(String dni, String nombre, String email, String password) {
 		super(dni, nombre, email, password);
-		this.compras = compras;
+		this.compras = new ArrayList<>();
 	}
-
 }

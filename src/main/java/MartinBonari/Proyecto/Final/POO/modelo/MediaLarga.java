@@ -18,8 +18,8 @@ public class MediaLarga extends Producto {
 	 * @param precio
 	 * @param categoria
 	 */
-	public MediaLarga(String nombre, String detalle, double precio, Categoria categoria, String rangoTalle) {
-		super(nombre, detalle, precio, categoria);
+	public MediaLarga(int stock, String codigo, String nombre, String detalle, double precio, Categoria categoria, String rangoTalle) {
+		super(stock, codigo, nombre, detalle, precio, categoria);
 		this.rangoTalle = rangoTalle;
 	}
 	

@@ -18,8 +18,8 @@ public class MediaSoquete extends Producto {
 	 * @param precio
 	 * @param categoria
 	 */
-	public MediaSoquete(String nombre, String detalle, double precio, Categoria categoria, int talleExacto) {
-		super(nombre, detalle, precio, categoria);
+	public MediaSoquete(int stock, String codigo, String nombre, String detalle, double precio, Categoria categoria, int talleExacto) {
+		super(stock, codigo, nombre, detalle, precio, categoria);
 		this.talleExacto = talleExacto;
 	}
 	

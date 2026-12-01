@@ -1,7 +1,7 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
 
 public abstract class Producto {
-	private Integer id;
+	private Long id;
 	private int stock;
 	private String codigo;
 	private String nombre;
@@ -9,7 +9,7 @@ public abstract class Producto {
 	private double precio;
 	private Categoria categoria;
 	
-	public Integer getId() {
+	public Long getId() {
 		return id;
 	}
 
@@ -58,7 +58,9 @@ public abstract class Producto {
 	 * @param precio
 	 * @param categoria
 	 */
-	public Producto(String nombre, String detalle, double precio, Categoria categoria) {
+	public Producto(int stock, String codigo, String nombre, String detalle, double precio, Categoria categoria) {
+		this.stock = stock;
+		this.codigo = codigo;
 		this.nombre = nombre;
 		this.detalle = detalle;
 		this.precio = precio;

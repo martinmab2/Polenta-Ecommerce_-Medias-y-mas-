@@ -1,11 +1,17 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Categoria {
+	private Long id;
 	private String nombre;
 	private String codigo;
-	private List<Producto> productos;
+	private List<Producto> productos = new ArrayList<>();
+	
+	public Long getId() {
+		return id;
+	}
 
 	public String getNombre() {
 		return nombre;
@@ -30,11 +36,10 @@ public class Categoria {
 
 	/**
 	 * @param nombre
-	 * @param productos
+	 * @param codigo
 	 */
-	public Categoria(String nombre, List<Producto> productos, String codigo) {
+	public Categoria(String nombre, String codigo) {
 		this.nombre = nombre;
-		this.productos = productos;
 		this.codigo = codigo;
 	}
 }

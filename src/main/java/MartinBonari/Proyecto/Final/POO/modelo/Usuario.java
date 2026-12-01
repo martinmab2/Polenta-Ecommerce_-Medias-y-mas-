@@ -39,6 +39,10 @@ public abstract class Usuario {
 		this.password = password;
 	}
 	
+	public boolean verificarContraseña(String password) {
+		return true;
+	}
+	
 	public void actualizarPassword(String nuevoPassword) {
 		this.password = nuevoPassword;
 	}

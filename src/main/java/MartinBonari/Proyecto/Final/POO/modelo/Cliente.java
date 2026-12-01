@@ -23,9 +23,8 @@ public class Cliente extends Usuario{
 		this.compras = compras;
 	}
 
-	public Cliente(String dni, String nombre, String email, String password, Carrito carrito, List<Compra> compras) {
+	public Cliente(String dni, String nombre, String email, String password, List<Compra> compras) {
 		super(dni, nombre, email, password);
-		this.carrito = carrito;
 		this.compras = compras;
 	}
 

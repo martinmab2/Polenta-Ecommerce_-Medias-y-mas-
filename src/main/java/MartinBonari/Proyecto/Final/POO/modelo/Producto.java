@@ -1,5 +1,4 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
-import java.time.LocalDate;
 
 public abstract class Producto {
 	private Integer id;
@@ -25,7 +24,7 @@ public abstract class Producto {
 		this.nombre = nombre;
 	}
 	
-	public int Stock() {
+	public int getStock() {
 		return stock;
 	}
 	public void setStock(int stock) {
@@ -67,5 +66,5 @@ public abstract class Producto {
 	}
 	
 	
-	public abstract double calcularDescuento(int cantidad, LocalDate fecha);
+	
 }

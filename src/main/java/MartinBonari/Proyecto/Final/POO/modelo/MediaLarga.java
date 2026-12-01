@@ -1,9 +1,7 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
 
-import java.time.LocalDate;
-
 public class MediaLarga extends Producto {
-	public String rangoTalle;
+	private String rangoTalle;
 
 	
 	public String getRangoTalle() {
@@ -26,16 +24,4 @@ public class MediaLarga extends Producto {
 	}
 	
 	
-	@Override
-	public double calcularDescuento(int cantidad, LocalDate fecha) {
-		double descuento;
-		if(cantidad>=3) {
-			descuento=0.05;
-		}else {
-			descuento=0.0;
-		}
-		
-		
-		return descuento;
-	}
 }

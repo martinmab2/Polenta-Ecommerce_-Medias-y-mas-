@@ -1,9 +1,7 @@
 package MartinBonari.Proyecto.Final.POO.modelo;
 
-import java.time.LocalDate;
-
 public class MediaSoquete extends Producto {
-	public int talleExacto;
+	private int talleExacto;
 
 	
 	public int getTalleExacto() {
@@ -25,13 +23,4 @@ public class MediaSoquete extends Producto {
 		this.talleExacto = talleExacto;
 	}
 	
-	
-	@Override
-	public double calcularDescuento(int cantidad, LocalDate fecha) {
-		if(cantidad>=2) {
-			return 0.05;
-		}else {
-			return 0.0;
-		}
-	}
 }

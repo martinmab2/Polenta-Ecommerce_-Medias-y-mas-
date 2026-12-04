@@ -12,18 +12,9 @@ public class Administrador extends Usuario {
 		return administradorSuperior;
 	}
 
-	public void setSuperior(Administrador administradorSuperior) {
-		this.administradorSuperior = administradorSuperior;
-	}
-
 	public NivelAdministrador getNivel() {
 		return nivel;
 	}
-
-	public void setNivel(NivelAdministrador nivel) {
-		this.nivel = nivel;
-	}
-
 
 	public Administrador(String dni, String nombre, String email, String password, NivelAdministrador nivel, Administrador administradorSuperior) {
 		super(dni, nombre, email, password);

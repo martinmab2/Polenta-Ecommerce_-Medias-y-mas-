@@ -9,19 +9,15 @@ import MartinBonari.Proyecto.Final.POO.modelo.Carrito;
 import MartinBonari.Proyecto.Final.POO.modelo.Cliente;
 import MartinBonari.Proyecto.Final.POO.modelo.Usuario;
 
-public class ManagerEcommerce {
+public class ManagerLoginEcommerce {
 	private List<Usuario> usuarios;
 	private Usuario usuarioAutenticado;
 	
-	public ManagerEcommerce() {
+	public ManagerLoginEcommerce() {
 		this.usuarios = new ArrayList<>();
 	}
 	
-	//LOGIN
-	
-	//REGISTRO DE USUARIOS
-	
-	public void inicializarAdministradorSuperior(String dni, String nombre, String email, String password) {
+	public void inicializarAdminSuperior(String dni, String nombre, String email, String password) {
 		for(Usuario u:usuarios) {
 			if(u instanceof Administrador administrador && administrador.esSuperior()) {
 				throw new IllegalArgumentException("Ya existe administrador superior del sistema");
@@ -31,21 +27,14 @@ public class ManagerEcommerce {
 		Administrador administrador = new Administrador(dni, nombre, email, password, NivelAdministrador.SUPERIOR, null);
 		usuarios.add(administrador);
 	}
-	
-	/**
-	 * Metodo que registra un usuario de tipo Cliente, en el proceso crea su carrito inicialmente vacio
-	 */	
+		
 	public void registrarCliente(String dni, String nombre, String email, String password) {
-		validarDatosUsuario(dni, email, password, nombre);
+		validarDatosUsuario(dni, nombre, email, password);
 		Cliente cliente = new Cliente(dni, nombre, email, password);
 		Carrito carrito = new Carrito(cliente);
 		cliente.setCarrito(carrito);
 		usuarios.add(cliente);
 	}
-	
-	/**
-	 * Metodo que registra un tipo de usuario Administrador
-	 */
 	
 	public void registrarAdministrador(String dni, String nombre, String email, String password, NivelAdministrador nivel, Administrador superior) {
 		validarPermisos();
@@ -55,14 +44,6 @@ public class ManagerEcommerce {
 		usuarios.add(administrador);
 	}
 	
-	//INICIO DE SESION
-	
-	/**
-	 * metodo de inicio de sesion que busca al usuario haciendo coincidir sus credenciales con un usuario previamente registrado
-	 * @param password
-	 * @param email
-	 * @return
-	 */
 	public Usuario iniciarSesion(String email, String password){
 		cerrarSesion();
 		Usuario usuario = buscarUsuarioPorEmail(email);
@@ -76,31 +57,13 @@ public class ManagerEcommerce {
 		return usuario;
 	}
 	
-	//OPERACIONES AUXILIARES DEL LOGIN
-	
-	/**
-	 * Metodo que cierra la sesion, asignando a usuarioAutenticado el valor null
-	 */
 	public void cerrarSesion() {
 		this.usuarioAutenticado = null;
 	}
 	
-	/**
-	 * metodo para obtener o buscar usuarios con sesion iniciada o activa, returnara lo encontrado dentro de la variable usuarioautenticado
-	 * @return
-	 */
-	
 	public Usuario getUsuarioAutenticado() {
 	    return usuarioAutenticado;
 	}
-	
-	//VALIDACIONES DEL LOGIN
-	
-	/**
-	 * metodo validatorio que utiliza el inicio de sesion para buscar un usuario que coincida con el email recibido para dar pie al inicio de sesion
-	 * @param email
-	 * @return
-	 */
 	
 	private Usuario buscarUsuarioPorEmail(String email) {
 		for(Usuario u : usuarios) {
@@ -110,11 +73,7 @@ public class ManagerEcommerce {
 		}
 		return null;
 	}
-	/**
-	 * metodos validatorios para comprobar la validez del cliente al momento de crearse
-	 * @return true en caso de ya existir un usuario con mismo dni o mismo email lo cual se consideraria como registro invalido
-	 * @return false en caso de que no encuentre previamente registrado un cliente con el mismo dni o mail, registro valido
-	 */
+	
 	private void validarDatosUsuario(String dni, String nombre, String email, String password) {
 	    if (dni == null || dni.isBlank()|| nombre == null || nombre.isBlank()|| email == null || email.isBlank()) {
 	        throw new IllegalArgumentException("Los datos del usuario no pueden estar vacíos");
@@ -161,23 +120,6 @@ public class ManagerEcommerce {
 	    }
 	}
 	
-	private boolean existeDni(String dni) {
-		for(Usuario u : usuarios) {
-			if(u.getDni().equalsIgnoreCase(dni)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	private boolean existeEmail(String email) {
-		for (Usuario u : usuarios) {
-			if(u.getEmail().equalsIgnoreCase(email)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
 	private void validarPermisos() {
 	    if (!(getUsuarioAutenticado() instanceof Administrador administrador)) {
 	        throw new IllegalArgumentException("Se necesita permisos de usuario administrador");
@@ -195,6 +137,22 @@ public class ManagerEcommerce {
 				if(administrador.getNivel()==NivelAdministrador.SUPERIOR && administrador==superior) {
 					return true;	
 				}
+			}
+		}
+		return false;
+	}
+	private boolean existeDni(String dni) {
+		for(Usuario u : usuarios) {
+			if(u.getDni().equalsIgnoreCase(dni)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	private boolean existeEmail(String email) {
+		for (Usuario u : usuarios) {
+			if(u.getEmail().equalsIgnoreCase(email)) {
+				return true;
 			}
 		}
 		return false;

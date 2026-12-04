@@ -16,9 +16,6 @@ public abstract class Usuario {
 	public String getEmail() {
 		return email;
 	}
-	public void setEmail(String email) {
-		this.email = email;
-	}
 	
 	public Long getId() {
 		return id;
@@ -40,7 +37,7 @@ public abstract class Usuario {
 	}
 	
 	public boolean validarCredenciales(String password, String email){
-		return this.email.equals(email) && this.password.equals(password);
+		return this.email.equalsIgnoreCase(email) && this.password.equals(password);
 	}
 	
 	public void actualizarPassword(String nuevoPassword) {

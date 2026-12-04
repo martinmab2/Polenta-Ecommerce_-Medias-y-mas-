@@ -39,8 +39,8 @@ public abstract class Usuario {
 		this.password = password;
 	}
 	
-	public boolean validarCredenciales(String contraseña, String correo){
-		return correo.equals(email) && contraseña.equals(password);
+	public boolean validarCredenciales(String password, String email){
+		return this.email.equals(email) && this.password.equals(password);
 	}
 	
 	public void actualizarPassword(String nuevoPassword) {

@@ -30,5 +30,9 @@ public class Administrador extends Usuario {
 		this.nivel = nivel;
 		this.administradorSuperior = administradorSuperior;
 	}
+	
+	public boolean esSuperior() {
+		return this.nivel==NivelAdministrador.SUPERIOR;
+	}
 
 }

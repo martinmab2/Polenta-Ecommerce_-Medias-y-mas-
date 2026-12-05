@@ -23,15 +23,9 @@ public class Categoria {
 	public String getCodigo() {
 		return codigo;
 	}
-	public void setCodigo(String codigo) {
-		this.codigo = codigo;
-	}
 	
 	public List<Producto> getProductos() {
 		return productos;
-	}
-	public void setProductos(List<Producto> productos) {
-		this.productos = productos;
 	}
 
 	/**
@@ -41,5 +35,21 @@ public class Categoria {
 	public Categoria(String nombre, String codigo) {
 		this.nombre = nombre;
 		this.codigo = codigo;
+	}
+	
+	public void validarCategoria() {
+		if(this.nombre==null || this.nombre.isBlank()) {
+			throw new IllegalArgumentException("el nombre esta vacio");
+		}
+		if(this.codigo==null || this.codigo.isBlank()) {
+			throw new IllegalArgumentException("el codigo esta vacio");
+		}
+	}
+	
+	public void agregarProducto(Producto producto) {
+		productos.add(producto);
+	}
+	public void quitarProducto(Producto producto) {
+		productos.remove(producto);
 	}
 }

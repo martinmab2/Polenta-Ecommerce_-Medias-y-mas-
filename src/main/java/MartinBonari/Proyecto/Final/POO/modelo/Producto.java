@@ -48,9 +48,6 @@ public abstract class Producto {
 	public Categoria getCategoria() {
 		return categoria;
 	}
-	public void setCategoria(Categoria categoria) {
-		this.categoria = categoria;
-	}
 
 	/**
 	 * @param nombre
@@ -67,6 +64,41 @@ public abstract class Producto {
 		this.categoria = categoria;
 	}
 	
+	public void actualizarDatos(Producto productoActualizado, Categoria categoria) {
+	    if(productoActualizado==null) {
+	    	throw new IllegalArgumentException("el producto es nulo");
+	    }
+	    if(getClass()!=productoActualizado.getClass()) {
+	    	throw new IllegalArgumentException("no se puede modificar la clase");
+	    }
+	    productoActualizado.validarDatos();
+	    this.stock = productoActualizado.stock;
+	    this.nombre = productoActualizado.nombre;
+	    this.detalle = productoActualizado.detalle;
+	    this.precio = productoActualizado.precio;
+	    this.categoria = categoria;
+	    actualizarDatosEspecificos(productoActualizado);
+	}
 	
+	public void validarDatos() {
+		if(codigo==null || codigo.isBlank()) {
+			throw new IllegalArgumentException("el codigo esta vacio o nulo");
+		}
+		if(nombre==null || nombre.isBlank()) {
+			throw new IllegalArgumentException("el nombre no puede estar vacio");
+		}
+		if(categoria==null) {
+			throw new IllegalArgumentException("la categoria no existe");
+		}
+		if(stock<0) {
+			throw new IllegalArgumentException("el stock no puede ser negativo");
+		}
+		if(precio<=0) {
+			throw new IllegalArgumentException("el precio no puede ser negativo");
+		}
+		validarDatosEspecificos();
+	}
 	
+	protected abstract void validarDatosEspecificos();
+	protected abstract void actualizarDatosEspecificos(Producto productoActualizado);
 }

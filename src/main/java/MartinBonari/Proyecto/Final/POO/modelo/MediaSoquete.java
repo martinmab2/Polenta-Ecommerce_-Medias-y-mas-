@@ -23,4 +23,14 @@ public class MediaSoquete extends Producto {
 		this.talleExacto = talleExacto;
 	}
 	
+	@Override
+	protected void validarDatosEspecificos() {
+		if(talleExacto<=0 || talleExacto>60) throw new IllegalArgumentException("el talle tiene un valor incoherente");
+	}
+	
+	@Override
+	protected void actualizarDatosEspecificos(Producto productoActualizado) {
+		MediaSoquete producto = (MediaSoquete) productoActualizado;
+		this.talleExacto=producto.talleExacto;
+	}
 }

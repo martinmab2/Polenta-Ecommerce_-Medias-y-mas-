@@ -78,11 +78,8 @@ public class ManagerLoginEcommerce {
 	    if (dni == null || dni.isBlank()|| nombre == null || nombre.isBlank()|| email == null || email.isBlank()) {
 	        throw new IllegalArgumentException("Los datos del usuario no pueden estar vacíos");
 	    }
-	    if (existeEmail(email)) {
-	        throw new IllegalArgumentException("El email ya está registrado");
-	    }
-	    if (existeDni(dni)) {
-	        throw new IllegalArgumentException("El DNI ya está registrado");
+	    if(!existeUsuario(dni, email)) {
+	    	throw new IllegalArgumentException("El usuario no existe");
 	    }
 	    validarPassword(password);
 	}
@@ -141,17 +138,10 @@ public class ManagerLoginEcommerce {
 		}
 		return false;
 	}
-	private boolean existeDni(String dni) {
+	
+	private boolean existeUsuario(String dni, String email) {
 		for(Usuario u : usuarios) {
-			if(u.getDni().equalsIgnoreCase(dni)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	private boolean existeEmail(String email) {
-		for (Usuario u : usuarios) {
-			if(u.getEmail().equalsIgnoreCase(email)) {
+			if(u.getDni().equalsIgnoreCase(dni) && u.getEmail().equalsIgnoreCase(email)) {
 				return true;
 			}
 		}

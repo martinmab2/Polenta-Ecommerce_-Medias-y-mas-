@@ -4,6 +4,7 @@ public class MediaLarga extends Producto {
 	private String rangoTalle;
 
 	
+	
 	public String getRangoTalle() {
 		return rangoTalle;
 	}

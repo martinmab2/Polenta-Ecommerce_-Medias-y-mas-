@@ -64,6 +64,10 @@ public abstract class Producto {
 		this.categoria = categoria;
 	}
 	
+	public void asignarCategoria(Categoria categoria) {
+		this.categoria=categoria;
+	}
+	
 	public void actualizarDatos(Producto productoActualizado, Categoria categoria) {
 	    if(productoActualizado==null) {
 	    	throw new IllegalArgumentException("el producto es nulo");

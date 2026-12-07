@@ -27,46 +27,40 @@ public class ManagerProducto {
 	}
 	
 	public void registrarProducto(Producto producto) {
-		if(producto==null) {
-			throw new IllegalArgumentException("el producto es nulo");
+	    validarProducto(producto);
+	    if(existeProducto(producto)) {
+	        throw new IllegalArgumentException("el producto ya fue cargado");
 		}
-		producto.validarDatos();
-		if(existeProducto(producto)) {
-			throw new IllegalArgumentException("el producto ya fue cargado");
-		}
-		Categoria categoriaRegistrada = buscarCategoria(producto.getCategoria());
-		if(categoriaRegistrada==null) {
-			throw new IllegalArgumentException("la categoria asignada no existe");
-		}
-		categoriaRegistrada.agregarProducto(producto);
+	    Categoria categoriaRegistrada = validarCategoriaRegistrada(producto.getCategoria());
+	    producto.asignarCategoria(categoriaRegistrada);
+	    categoriaRegistrada.agregarProducto(producto);
 		productos.add(producto);
 	}
 	
 	public void modificarProducto(Producto productoActualizado) {
-		if(productoActualizado==null) {
-			throw new IllegalArgumentException("producto nulo");
-		}
-		Producto producto = buscarProductoPorCodigo(productoActualizado.getCodigo());
-		if(producto==null) {
-			throw new IllegalArgumentException("producto no encontrado o invalido");
-		}
-		Categoria nuevaCategoria = buscarCategoria(productoActualizado.getCategoria());
-		if(nuevaCategoria==null) {
-			throw new IllegalArgumentException("La categoria elegida no esta registrada");
-		}
-		Categoria categoriaAnterior = producto.getCategoria();
-		producto.actualizarDatos(productoActualizado,nuevaCategoria);
-		if(nuevaCategoria!=categoriaAnterior) {
-			nuevaCategoria.agregarProducto(producto);
-			categoriaAnterior.quitarProducto(producto);
-		}
+	    if(productoActualizado==null) throw new IllegalArgumentException("el producto es nulo");
+	    Producto producto = buscarProductoPorCodigo(productoActualizado.getCodigo());
+	    if(producto==null) throw new IllegalArgumentException("producto no encontrado");
+	    Categoria nuevaCategoria = validarCategoriaRegistrada(productoActualizado.getCategoria());
+	    Categoria categoriaAnterior = producto.getCategoria();
+	    producto.actualizarDatos(productoActualizado, nuevaCategoria);
+	    if(nuevaCategoria!=categoriaAnterior) {
+	        nuevaCategoria.agregarProducto(producto);
+	        categoriaAnterior.quitarProducto(producto);
+	    }
 	}
 	
 	public void modificarCategoria(Categoria categoria) {
+		if(categoria==null) {
+			throw new IllegalArgumentException("La categoria es nula");
+		}
 		if(categoria.getNombre()==null || categoria.getNombre().isBlank()) {
-			throw new IllegalArgumentException();
+			throw new IllegalArgumentException("el nombre no puede estar vacio");
 		}
 		Categoria categoriaEncontrada = buscarCategoria(categoria);
+		if(categoriaEncontrada==null) {
+			throw new IllegalArgumentException("la categoria que intentas modificar no existe");
+		}
 		categoriaEncontrada.setNombre(categoria.getNombre());
 	}
 	
@@ -120,5 +114,27 @@ public class ManagerProducto {
 			}
 		}
 		return null;
+	}
+	
+	private void validarProducto(Producto producto) {
+	    if(producto==null) {
+	        throw new IllegalArgumentException("el producto es nulo");
+	    }
+
+	    producto.validarDatos();
+	}
+	
+	private Categoria validarCategoriaRegistrada(Categoria categoria) {
+	    if(categoria==null) {
+	        throw new IllegalArgumentException("la categoria es nula");
+	    }
+
+	    Categoria categoriaRegistrada = buscarCategoria(categoria);
+
+	    if(categoriaRegistrada==null) {
+	        throw new IllegalArgumentException("la categoria no esta registrada");
+	    }
+
+	    return categoriaRegistrada;
 	}
 }

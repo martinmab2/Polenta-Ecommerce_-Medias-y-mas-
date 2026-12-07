@@ -24,5 +24,6 @@ public class Cliente extends Usuario{
 	public Cliente(String dni, String nombre, String email, String password) {
 		super(dni, nombre, email, password);
 		this.compras = new ArrayList<>();
+		this.carrito = new Carrito(this);
 	}
 }

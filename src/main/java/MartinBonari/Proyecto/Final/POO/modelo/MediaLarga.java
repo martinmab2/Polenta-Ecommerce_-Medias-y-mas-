@@ -4,6 +4,7 @@ public class MediaLarga extends Producto {
 	private String rangoTalle;
 
 	
+	
 	public String getRangoTalle() {
 		return rangoTalle;
 	}
@@ -23,5 +24,14 @@ public class MediaLarga extends Producto {
 		this.rangoTalle = rangoTalle;
 	}
 	
+	@Override
+	protected void validarDatosEspecificos() {
+		if(rangoTalle==null || rangoTalle.isBlank()) throw new IllegalArgumentException("el talle no fue especificado");
+	}
 	
+	@Override
+	protected void actualizarDatosEspecificos(Producto productoActualizado) {
+		MediaLarga producto = (MediaLarga) productoActualizado;
+		this.rangoTalle=producto.rangoTalle;
+	}
 }

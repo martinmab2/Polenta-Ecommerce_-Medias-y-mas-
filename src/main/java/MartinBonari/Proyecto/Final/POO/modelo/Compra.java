@@ -10,32 +10,25 @@ public class Compra {
 	private List<DetalleCompra> detalleDeLaCompra;
 	private Cliente cliente;
 	
-	
 	public Long getId() {
 		return id;
 	}
-	
 	public LocalDateTime getFecha() {
 		return fecha;
 	}
-	
 	public double getTotalSinDescuento() {
 		return totalSinDescuento;
 	}
-	
 	public double getTotalConDescuento() {
 		return totalConDescuento;
 	}
-	
 	public List<DetalleCompra> getDetalleDeLaCompra() {
 		return detalleDeLaCompra;
 	}
-	
 	public Cliente getCliente() {
 		return cliente;
 	}
 
-	
 	/**
 	 * @param fecha
 	 * @param totalSinDescuento
@@ -44,7 +37,7 @@ public class Compra {
 	 */
 	public Compra(LocalDateTime fecha, double totalSinDescuento, double totalConDescuento,
 			List<DetalleCompra> detalleDeLaCompra, Cliente cliente) {
-		this.fecha = fecha;
+		this.fecha = LocalDateTime.now();
 		this.totalSinDescuento = totalSinDescuento;
 		this.totalConDescuento = totalConDescuento;
 		this.detalleDeLaCompra = detalleDeLaCompra;

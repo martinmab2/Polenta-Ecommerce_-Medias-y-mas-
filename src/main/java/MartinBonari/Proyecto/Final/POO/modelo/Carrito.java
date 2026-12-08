@@ -26,7 +26,32 @@ public class Carrito {
 	 * @param items
 	 */
 	public Carrito(Cliente cliente) {
+		if(cliente==null) {
+			throw new IllegalArgumentException("el cliente es nulo");
+		}
 		this.cliente = cliente;
 		this.items = new ArrayList<>();
+	}
+	
+	public void agregarProducto(ItemCarrito producto) {
+		items.add(producto);
+	}
+	
+	public void eliminarProducto(ItemCarrito producto) {
+		items.remove(producto);
+	}
+	
+	public void validarProducto(ItemCarrito producto) {
+		if(producto==null) {
+			throw new IllegalArgumentException("el item es nulo");
+		}
+	}
+	
+	public double calcularPrecioTotal() {
+		double precioTotal=0;
+		for(ItemCarrito ic:items) {
+			precioTotal=precioTotal+ic.calcularPrecio();
+		}
+		return precioTotal;
 	}
 }

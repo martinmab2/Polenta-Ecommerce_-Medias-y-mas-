@@ -2,10 +2,8 @@ package MartinBonari.Proyecto.Final.POO.manager;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import MartinBonari.Proyecto.Final.POO.enumerado.NivelAdministrador;
 import MartinBonari.Proyecto.Final.POO.modelo.Administrador;
-import MartinBonari.Proyecto.Final.POO.modelo.Carrito;
 import MartinBonari.Proyecto.Final.POO.modelo.Cliente;
 import MartinBonari.Proyecto.Final.POO.modelo.Usuario;
 
@@ -31,8 +29,6 @@ public class ManagerLoginEcommerce {
 	public void registrarCliente(String dni, String nombre, String email, String password) {
 		validarDatosUsuario(dni, nombre, email, password);
 		Cliente cliente = new Cliente(dni, nombre, email, password);
-		Carrito carrito = new Carrito(cliente);
-		cliente.setCarrito(carrito);
 		usuarios.add(cliente);
 	}
 	
@@ -78,11 +74,8 @@ public class ManagerLoginEcommerce {
 	    if (dni == null || dni.isBlank()|| nombre == null || nombre.isBlank()|| email == null || email.isBlank()) {
 	        throw new IllegalArgumentException("Los datos del usuario no pueden estar vacíos");
 	    }
-	    if (existeEmail(email)) {
-	        throw new IllegalArgumentException("El email ya está registrado");
-	    }
-	    if (existeDni(dni)) {
-	        throw new IllegalArgumentException("El DNI ya está registrado");
+	    if(existeUsuario(dni, email)) {
+	    	throw new IllegalArgumentException("Los datos pertenecen a un usuario que esta registrado");
 	    }
 	    validarPassword(password);
 	}
@@ -134,24 +127,17 @@ public class ManagerLoginEcommerce {
 		for(Usuario u:usuarios) {
 			if(u instanceof Administrador) {
 				Administrador administrador = (Administrador) u;
-				if(administrador.getNivel()==NivelAdministrador.SUPERIOR && administrador==superior) {
+				if(administrador.esSuperior() && administrador==superior) {
 					return true;	
 				}
 			}
 		}
 		return false;
 	}
-	private boolean existeDni(String dni) {
+	
+	private boolean existeUsuario(String dni, String email) {
 		for(Usuario u : usuarios) {
-			if(u.getDni().equalsIgnoreCase(dni)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	private boolean existeEmail(String email) {
-		for (Usuario u : usuarios) {
-			if(u.getEmail().equalsIgnoreCase(email)) {
+			if(u.getDni().equalsIgnoreCase(dni) || u.getEmail().equalsIgnoreCase(email)) {
 				return true;
 			}
 		}

@@ -1,13 +1,14 @@
+
 package MartinBonari.Proyecto.Final.POO;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Application {
+public class PolentaApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(PolentaApplication.class, args);
+    }
 }
+

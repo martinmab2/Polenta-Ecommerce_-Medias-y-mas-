@@ -156,5 +156,18 @@ public class ManagerCarrito {
         }
         return clienteRepository.findById(cliente.getId()).orElseThrow(() -> new RecursoNoEncontradoException("El cliente no está registrado"));
     }
+    
+    @Transactional(readOnly = true)
+    public Carrito consultarCarrito(Long clienteId) {
+        if (clienteId == null) {
+            throw new DatosInvalidosException("El identificador del cliente es nulo");
+        }
+
+        Cliente cliente = clienteRepository.findById(clienteId)
+                .orElseThrow(() ->
+                    new RecursoNoEncontradoException("Cliente no encontrado"));
+
+        return cliente.getCarrito();
+    }
 }
 

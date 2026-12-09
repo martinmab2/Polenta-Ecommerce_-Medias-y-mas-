@@ -1,6 +1,8 @@
 
 package MartinBonari.Proyecto.Final.POO.manager;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -148,5 +150,26 @@ public class ManagerProducto {
             throw new RecursoNoEncontradoException("El producto no está registrado");
         }
         return productoRegistrado;
+    }
+    
+    @Transactional(readOnly = true)
+    public List<Producto> listarProductos() {
+        return productoRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Categoria> listarCategorias() {
+        return categoriaRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Producto obtenerProductoRegistradoPorCodigo(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new DatosInvalidosException("El código es nulo o está vacío");
+        }
+
+        return productoRepository.findByCodigoIgnoreCase(codigo)
+                .orElseThrow(() ->
+                    new RecursoNoEncontradoException("Producto no encontrado"));
     }
 }
